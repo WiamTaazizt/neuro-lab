@@ -1,0 +1,1617 @@
+:root {
+    --bg: #090e1b;
+    --surface: #11182a;
+    --surface-2: #151e32;
+    --surface-hover: #1a2540;
+    --text: #edf3ff;
+    --text-2: #b1bdd1;
+    --muted: #8996aa;
+    --line: rgba(162, 181, 214, .13);
+    --cyan: #61d7df;
+    --cyan-2: #b8edf1;
+    --violet: #9b8cf8;
+    --success: #58c99a;
+    --danger: #e27a93;
+    --shadow: 0 18px 45px rgba(2, 8, 23, .18);
+    --sidebar: 232px
+}
+
+html[data-theme='light'] {
+    --bg: #f3f6fb;
+    --surface: #fff;
+    --surface-2: #f8fafc;
+    --surface-hover: #eef3f8;
+    --text: #17233a;
+    --text-2: #44526a;
+    --muted: #6f7e94;
+    --line: rgba(49, 67, 103, .12);
+    --cyan: #16899a;
+    --cyan-2: #dff5f7;
+    --violet: #6859be;
+    --shadow: 0 14px 34px rgba(39, 54, 82, .08)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans Arabic', 'DM Sans', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit
+}
+
+button,
+a,
+select {
+    outline-offset: 3px
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--cyan)
+}
+
+button {
+    cursor: pointer
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0
+}
+
+.app-shell {
+    min-height: 100vh
+}
+
+.sidebar {
+    position: fixed;
+    z-index: 40;
+    inset: 0 auto 0 0;
+    width: var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    border-right: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    backdrop-filter: blur(18px)
+}
+
+.brand {
+    height: 48px;
+    padding: 0 8px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 19px;
+    font-weight: 800
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg, #55cbd7, #7166d8);
+    box-shadow: 0 10px 24px rgba(87, 191, 204, .16)
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 5px
+}
+
+.nav-link {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700
+}
+
+.nav-link:hover {
+    background: var(--surface-hover);
+    color: var(--text)
+}
+
+.nav-link.active {
+    color: var(--text);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 13%, transparent), transparent);
+    box-shadow: inset 2px 0 var(--cyan)
+}
+
+.sidebar-bottom {
+    margin-top: auto
+}
+
+.language-select {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 8px
+}
+
+.language-select>span {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.language-select select {
+    height: 40px;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 0 10px
+}
+
+.theme-button {
+    height: 42px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-2)
+}
+
+.topbar {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    right: 0;
+    left: var(--sidebar);
+    height: 68px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(16px)
+}
+
+.status-pill {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 0 11px;
+    color: var(--muted);
+    font-size: 12px
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 12px var(--success)
+}
+
+.xp {
+    margin-left: auto;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--violet)
+}
+
+.xp strong {
+    color: var(--text)
+}
+
+.xp span {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.mobile-menu,
+.backdrop {
+    display: none
+}
+
+.page {
+    min-height: 100vh;
+    margin-left: var(--sidebar);
+    padding: 68px 32px 40px
+}
+
+.page-enter {
+    width: min(1180px, 100%);
+    margin: 0 auto
+}
+
+.page-heading,
+.section-heading {
+    min-height: 92px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 20px
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.15
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 21px
+}
+
+.section-kicker {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px
+}
+
+.primary,
+.secondary,
+.text-button {
+    min-height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800
+}
+
+.primary {
+    border: 0;
+    padding: 0 16px;
+    color: #081421;
+    background: linear-gradient(135deg, #73dce3, #91baf4);
+    box-shadow: 0 10px 24px rgba(91, 190, 210, .12)
+}
+
+.secondary {
+    border: 1px solid var(--line);
+    padding: 0 16px;
+    color: var(--text);
+    background: var(--surface)
+}
+
+.text-button {
+    min-height: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--text-2)
+}
+
+.compact {
+    min-height: 38px
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.panel {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow)
+}
+
+.hero-grid {
+    min-height: 430px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase
+}
+
+.eyebrow>span {
+    width: 28px;
+    height: 1px;
+    background: var(--cyan)
+}
+
+.hero-copy h1 {
+    margin: 20px 0;
+    font-size: 58px;
+    line-height: 1.05;
+    letter-spacing: -3px
+}
+
+.hero-copy h1 em {
+    font-style: normal;
+    color: var(--cyan)
+}
+
+.hero-copy>p {
+    max-width: 540px;
+    color: var(--text-2);
+    font-size: 17px;
+    line-height: 1.7
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px
+}
+
+.hero-metrics {
+    display: flex;
+    gap: 38px;
+    margin-top: 34px
+}
+
+.hero-metrics div {
+    display: grid
+}
+
+.hero-metrics strong {
+    font-size: 22px
+}
+
+.hero-metrics span {
+    color: var(--muted);
+    font-size: 11px
+}
+
+.brain-stage {
+    position: relative;
+    height: 390px;
+    display: grid;
+    place-items: center
+}
+
+.brain-visual {
+    position: relative;
+    width: 250px;
+    height: 210px
+}
+
+.brain-half {
+    position: absolute;
+    top: 20px;
+    width: 122px;
+    height: 170px;
+    border: 2px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+    background: radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--cyan) 18%, transparent), transparent 70%), linear-gradient(135deg, var(--surface-2), transparent);
+    box-shadow: 0 20px 50px rgba(60, 130, 190, .1)
+}
+
+.brain-half.left {
+    left: 4px;
+    border-radius: 65% 30% 48% 60%;
+    transform: rotate(-7deg)
+}
+
+.brain-half.right {
+    right: 4px;
+    border-radius: 30% 65% 60% 48%;
+    transform: rotate(7deg)
+}
+
+.brain-visual i {
+    position: absolute;
+    width: 70px;
+    height: 18px;
+    border-radius: 50%;
+    border-top: 2px solid color-mix(in srgb, var(--cyan) 36%, transparent)
+}
+
+.brain-visual i:nth-of-type(1) {
+    left: 38px;
+    top: 66px
+}
+
+.brain-visual i:nth-of-type(2) {
+    right: 38px;
+    top: 66px
+}
+
+.brain-visual i:nth-of-type(3) {
+    left: 22px;
+    top: 115px
+}
+
+.brain-visual i:nth-of-type(4) {
+    right: 22px;
+    top: 115px
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid var(--line);
+    border-radius: 50%
+}
+
+.orbit-one {
+    width: 330px;
+    height: 180px;
+    transform: rotate(-18deg)
+}
+
+.orbit-two {
+    width: 390px;
+    height: 250px;
+    transform: rotate(28deg)
+}
+
+.hotspot {
+    position: absolute;
+    height: 25px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 9px;
+    display: flex;
+    align-items: center
+}
+
+.h1 {
+    right: -8px;
+    top: 100px
+}
+
+.h2 {
+    left: -5px;
+    top: 175px
+}
+
+.h3 {
+    right: 15px;
+    bottom: 30px
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px
+}
+
+.feature-card {
+    min-height: 170px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface)
+}
+
+.feature-top {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.feature-top span {
+    color: var(--muted);
+    font-size: 11px
+}
+
+.feature-top svg {
+    color: var(--cyan)
+}
+
+.feature-card h3 {
+    margin: 18px 0 7px;
+    font-size: 16px
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6
+}
+
+.insight-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px
+}
+
+.insight-strip article {
+    min-height: 150px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface)
+}
+
+.insight-strip span {
+    color: var(--cyan);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px
+}
+
+.insight-strip h3 {
+    margin: 14px 0 8px;
+    font-size: 16px
+}
+
+.insight-strip p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px
+}
+
+.stat-card {
+    min-height: 142px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    display: grid
+}
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--cyan) 10%, transparent);
+    color: var(--cyan)
+}
+
+.stat-card>span {
+    color: var(--muted);
+    font-size: 11px
+}
+
+.stat-card strong {
+    font-size: 24px
+}
+
+.stat-card small {
+    color: var(--muted)
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 12px;
+    margin-top: 12px
+}
+
+.continue-panel,
+.fact-panel {
+    padding: 22px
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px
+}
+
+.round-progress {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    border: 5px solid color-mix(in srgb, var(--cyan) 16%, transparent);
+    border-top-color: var(--cyan);
+    border-right-color: var(--cyan);
+    border-radius: 50%;
+    display: grid;
+    place-items: center
+}
+
+.fact-panel blockquote {
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.55
+}
+
+.module-list {
+    display: grid;
+    gap: 12px
+}
+
+.module-card {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface)
+}
+
+.module-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: color-mix(in srgb, var(--cyan) 25%, var(--muted))
+}
+
+.module-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.module-title h2 {
+    margin: 0;
+    font-size: 17px
+}
+
+.module-title span {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.module-main>p {
+    color: var(--muted);
+    font-size: 12px
+}
+
+.lesson-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px
+}
+
+.lesson-chip {
+    min-height: 54px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--text);
+    text-align: start
+}
+
+.lesson-chip>span {
+    width: 26px;
+    height: 26px;
+    margin-inline-end: 8px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-hover);
+    font-size: 9px
+}
+
+.lesson-chip div {
+    display: grid
+}
+
+.lesson-chip strong {
+    font-size: 11px
+}
+
+.lesson-chip small {
+    color: var(--muted);
+    font-size: 9px
+}
+
+.lesson-chip svg {
+    margin-inline-start: auto;
+    color: var(--cyan)
+}
+
+.lesson-page>h1 {
+    margin: 12px 0 18px
+}
+
+.lesson-crumb {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.objective {
+    min-height: 64px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid color-mix(in srgb, var(--cyan) 16%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--cyan) 6%, transparent)
+}
+
+.objective svg {
+    color: var(--cyan)
+}
+
+.objective div {
+    display: grid
+}
+
+.objective span {
+    color: var(--cyan);
+    font-size: 9px
+}
+
+.objective p {
+    margin: 3px 0;
+    font-size: 12px
+}
+
+.lesson-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 14px;
+    margin-top: 14px
+}
+
+.lesson-content {
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface)
+}
+
+.lesson-content section {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.lesson-content section:first-child {
+    padding-top: 0
+}
+
+.lesson-content h2 {
+    margin: 8px 0;
+    font-size: 20px
+}
+
+.lesson-content p {
+    color: var(--text-2);
+    line-height: 1.75
+}
+
+.analogy {
+    border-inline-start: 2px solid var(--cyan);
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--cyan) 5%, transparent)
+}
+
+.vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.vocab-grid button {
+    display: grid;
+    text-align: start;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text)
+}
+
+.vocab-grid button span {
+    color: var(--muted);
+    font-size: 11px
+}
+
+.knowledge-check button.answer,
+.knowledge-check button.correct,
+.knowledge-check button.incorrect {
+    width: 100%;
+    min-height: 44px;
+    margin: 6px 0;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--text);
+    text-align: start
+}
+
+.knowledge-check button.correct {
+    border-color: var(--success);
+    background: color-mix(in srgb, var(--success) 8%, transparent)
+}
+
+.knowledge-check button.incorrect {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 8%, transparent)
+}
+
+.takeaways {
+    color: var(--text-2);
+    line-height: 1.8
+}
+
+.lesson-aside .panel {
+    position: sticky;
+    top: 82px;
+    padding: 16px
+}
+
+.lesson-aside textarea {
+    width: 100%;
+    height: 180px;
+    margin: 10px 0;
+    padding: 10px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text)
+}
+
+.full {
+    width: 100%
+}
+
+.brain-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 14px
+}
+
+.brain-canvas {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: radial-gradient(circle, var(--surface-2), var(--bg))
+}
+
+.explorer-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 36px 36px
+}
+
+.stylized-brain {
+    position: absolute;
+    width: 320px;
+    height: 240px;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%)
+}
+
+.hemisphere {
+    position: absolute;
+    top: 20px;
+    width: 158px;
+    height: 210px;
+    border: 2px solid var(--cyan);
+    background: color-mix(in srgb, var(--violet) 10%, transparent)
+}
+
+.hemisphere.left {
+    left: 0;
+    border-radius: 70% 35% 45% 60%
+}
+
+.hemisphere.right {
+    right: 0;
+    border-radius: 35% 70% 60% 45%
+}
+
+.brain-core {
+    position: absolute;
+    width: 50px;
+    height: 150px;
+    left: 135px;
+    bottom: -20px;
+    border-radius: 40%;
+    background: var(--surface-hover)
+}
+
+.brain-hotspot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    background: var(--surface);
+    display: grid;
+    place-items: center
+}
+
+.brain-hotspot span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan)
+}
+
+.brain-hotspot.selected {
+    box-shadow: 0 0 18px var(--cyan)
+}
+
+.bh1 {
+    left: 48%;
+    top: 25%
+}
+
+.bh2 {
+    left: 34%;
+    top: 56%
+}
+
+.bh3 {
+    left: 62%;
+    top: 56%
+}
+
+.bh4 {
+    left: 57%;
+    top: 73%
+}
+
+.bh5 {
+    left: 52%;
+    top: 82%
+}
+
+.region-panel {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface)
+}
+
+.region-panel label {
+    display: block;
+    margin-top: 20px;
+    color: var(--cyan);
+    font-size: 9px
+}
+
+.region-panel p {
+    color: var(--text-2)
+}
+
+.canvas-note {
+    font-size: 10px !important
+}
+
+.lab-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto
+}
+
+.lab-tabs button {
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0 14px
+}
+
+.lab-tabs button.active {
+    border-color: var(--cyan);
+    color: var(--text);
+    background: color-mix(in srgb, var(--cyan) 12%, var(--surface))
+}
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 12px
+}
+
+.lab-simulator {
+    position: relative;
+    height: 430px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: radial-gradient(circle, var(--surface-2), var(--bg))
+}
+
+.lab-simulator>.primary {
+    position: absolute;
+    bottom: 16px;
+    left: 16px
+}
+
+.lab-info {
+    padding: 24px
+}
+
+.lab-info h2 {
+    font-size: 20px
+}
+
+.lab-info>p {
+    color: var(--text-2);
+    line-height: 1.7
+}
+
+.model-note {
+    font-size: 10px !important;
+    border-top: 1px solid var(--line);
+    padding-top: 12px
+}
+
+.neuron-sim {
+    position: relative;
+    width: 460px;
+    height: 220px
+}
+
+.dendrites {
+    position: absolute;
+    left: 20px;
+    top: 50px;
+    font-size: 70px;
+    color: var(--violet)
+}
+
+.soma {
+    position: absolute;
+    left: 130px;
+    top: 75px;
+    width: 70px;
+    height: 70px;
+    border-radius: 45%;
+    background: var(--violet);
+    display: grid;
+    place-items: center
+}
+
+.axon {
+    position: absolute;
+    left: 195px;
+    top: 107px;
+    width: 210px;
+    height: 12px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--violet) 70%, var(--surface))
+}
+
+.signal {
+    position: absolute;
+    left: 205px;
+    top: 103px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--cyan)
+}
+
+.signal.moving {
+    animation: travel 1.8s linear infinite
+}
+
+.synapse-node {
+    position: absolute;
+    right: 20px;
+    top: 98px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--cyan)
+}
+
+@keyframes travel {
+    to {
+        transform: translateX(175px)
+    }
+}
+
+.synapse-sim {
+    display: flex;
+    align-items: center;
+    gap: 20px
+}
+
+.neuron-a,
+.neuron-b {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--violet);
+    display: grid;
+    place-items: center
+}
+
+.gap {
+    width: 100px;
+    border-top: 2px dashed var(--cyan)
+}
+
+.vesicles i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 3px;
+    border-radius: 50%;
+    background: var(--cyan)
+}
+
+.memory-sim {
+    display: flex;
+    align-items: center;
+    gap: 24px
+}
+
+.memory-sim div {
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 16px
+}
+
+.memory-sim div span {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--cyan);
+    color: #07131d
+}
+
+.plasticity-sim {
+    position: relative;
+    width: 450px;
+    height: 250px
+}
+
+.network-node {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--cyan) 25%, transparent)
+}
+
+.network-node:nth-child(1) {
+    left: 10%;
+    top: 45%
+}
+
+.network-node:nth-child(2) {
+    left: 30%;
+    top: 25%
+}
+
+.network-node:nth-child(3) {
+    left: 50%;
+    top: 55%
+}
+
+.network-node:nth-child(4) {
+    left: 70%;
+    top: 30%
+}
+
+.network-node:nth-child(5) {
+    left: 82%;
+    top: 62%
+}
+
+.sleep-sim {
+    width: 80%;
+    color: var(--cyan)
+}
+
+.quiz-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px
+}
+
+.quiz-card {
+    padding: 28px
+}
+
+.quiz-card>span {
+    color: var(--cyan);
+    font-size: 9px
+}
+
+.quiz-card h2 {
+    margin: 16px 0;
+    font-size: 22px
+}
+
+.quiz-options {
+    display: grid;
+    gap: 8px
+}
+
+.quiz-options button {
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    text-align: start
+}
+
+.quiz-options button.correct {
+    border-color: var(--success)
+}
+
+.quiz-options button.incorrect {
+    border-color: var(--danger)
+}
+
+.quiz-explanation {
+    margin-top: 12px;
+    border-inline-start: 2px solid var(--cyan);
+    padding: 8px 12px
+}
+
+.quiz-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px
+}
+
+.quiz-progress {
+    height: 34px;
+    padding: 0 10px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 9px
+}
+
+.glossary-search {
+    max-width: 520px;
+    height: 48px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface)
+}
+
+.glossary-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text)
+}
+
+.glossary-layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 12px
+}
+
+.term-list {
+    display: grid;
+    gap: 7px
+}
+
+.term-list button {
+    min-height: 72px;
+    padding: 12px;
+    display: grid;
+    text-align: start;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text)
+}
+
+.term-list button.active {
+    border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+    background: color-mix(in srgb, var(--cyan) 7%, var(--surface))
+}
+
+.term-list button span {
+    color: var(--muted);
+    font-size: 10px
+}
+
+.term-detail {
+    padding: 28px
+}
+
+.term-detail h2 {
+    margin: 8px 0;
+    font-size: 30px
+}
+
+.simple-definition {
+    font-size: 17px !important;
+    color: var(--text) !important
+}
+
+.term-detail label {
+    display: block;
+    margin-top: 18px;
+    color: var(--cyan);
+    font-size: 9px
+}
+
+.term-detail p {
+    color: var(--text-2)
+}
+
+.related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.related span {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-size: 10px
+}
+
+.empty-search {
+    color: var(--muted)
+}
+
+.empty-state {
+    padding: 40px;
+    text-align: center
+}
+
+html[dir='rtl'] .sidebar {
+    right: 0;
+    left: auto;
+    border-right: 0;
+    border-left: 1px solid var(--line)
+}
+
+html[dir='rtl'] .topbar {
+    right: var(--sidebar);
+    left: 0
+}
+
+html[dir='rtl'] .page {
+    margin-right: var(--sidebar);
+    margin-left: 0
+}
+
+html[dir='rtl'] .nav-link.active {
+    box-shadow: inset -2px 0 var(--cyan)
+}
+
+html[dir='rtl'] .xp {
+    margin-right: auto;
+    margin-left: 0
+}
+
+html[dir='rtl'] .eyebrow,
+html[dir='rtl'] .hero-actions,
+html[dir='rtl'] .status-pill {
+    flex-direction: row-reverse
+}
+
+html[dir='rtl'] .lesson-layout,
+html[dir='rtl'] .brain-layout,
+html[dir='rtl'] .lab-layout,
+html[dir='rtl'] .glossary-layout {
+    direction: rtl
+}
+
+@media(max-width:900px) {
+    :root {
+        --sidebar: 0px
+    }
+
+    .sidebar {
+        width: 232px;
+        transform: translateX(-100%);
+        transition: .25s
+    }
+
+    .sidebar.open {
+        transform: translateX(0)
+    }
+
+    html[dir='rtl'] .sidebar {
+        transform: translateX(100%)
+    }
+
+    html[dir='rtl'] .sidebar.open {
+        transform: translateX(0)
+    }
+
+    .backdrop {
+        display: block;
+        position: fixed;
+        z-index: 35;
+        inset: 0;
+        border: 0;
+        background: rgba(3, 7, 15, .64)
+    }
+
+    .topbar {
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0 16px
+    }
+
+    .mobile-menu {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        margin-inline-end: 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--text)
+    }
+
+    .page {
+        margin: 0 !important;
+        padding: 68px 16px 30px
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr
+    }
+
+    .brain-stage {
+        display: none
+    }
+
+    .hero-copy h1 {
+        font-size: 44px
+    }
+
+    .feature-grid,
+    .insight-strip,
+    .stats-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .dashboard-grid,
+    .lesson-layout,
+    .brain-layout,
+    .lab-layout,
+    .glossary-layout {
+        grid-template-columns: 1fr
+    }
+
+    .module-card {
+        grid-template-columns: 70px 1fr
+    }
+
+    .lesson-row {
+        grid-template-columns: 1fr
+    }
+
+    .lesson-aside .panel {
+        position: static
+    }
+
+    .roadmap {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media(max-width:560px) {
+    .hero-copy h1 {
+        font-size: 36px
+    }
+
+    .hero-actions {
+        flex-direction: column
+    }
+
+    .hero-metrics {
+        gap: 18px
+    }
+
+    .feature-grid,
+    .insight-strip,
+    .stats-grid {
+        grid-template-columns: 1fr
+    }
+
+    .module-card {
+        grid-template-columns: 1fr
+    }
+
+    .module-number {
+        height: 45px
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px
+    }
+
+    .lesson-layout {
+        grid-template-columns: 1fr
+    }
+
+    .vocab-grid {
+        grid-template-columns: 1fr
+    }
+
+    .glossary-layout {
+        grid-template-columns: 1fr
+    }
+
+    .term-list {
+        grid-template-columns: 1fr
+    }
+
+    .memory-sim {
+        transform: scale(.72)
+    }
+}
